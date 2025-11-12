@@ -1,0 +1,11 @@
+# Ignorar dependencias de Node
+# Esta carpeta contiene miles de archivos y puede pesar cientos de MB.
+node_modules/
+
+# Ignorar variables de entorno
+# ¡CRÍTICO! Este archivo contiene tus contraseñas de la base de datos.
+.env
+
+# Archivos del sistema operativo
+.DS_Store
+npm-debug.log

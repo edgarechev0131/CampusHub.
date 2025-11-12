@@ -1,0 +1,25 @@
+version: '3.8' 
+
+services:
+  # 1. El servicio de tu aplicación (backend)
+  backend:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/app/src
+    environment:
+      - MONGO+98}/7+DB_URI=mongodb://mongo:27017/CampusHubDB 
+    depends_on:
+      - mongo
+
+  # 2. El servicio de la base de datos
+  mongo:
+    image: mongo:6.0 
+    ports:
+      - "27017:27017" 
+    volumes:
+      - mongo-data:/data/db 
+
+volumes:
+  mongo-data:

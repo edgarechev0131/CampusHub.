@@ -1,0 +1,17 @@
+config:
+  target: "http://localhost:3000/api"
+  phases:
+    - duration: 20  # 20 segundos
+      arrivalRate: 10 # 10 usuarios por segundo
+
+scenarios:
+  - name: "Crear nuevos cursos"
+    flow:
+      # El único paso es hacer un POST
+      - post:
+          url: "/cursos"
+          # Artillery necesita enviar datos JSON
+          json:
+            # {{ $randomString }} es una variable de Artillery
+            # para que cada curso tenga un nombre único y no falle.
+            nombre: "Curso de Prueba Artillery {{ $randomString }}"

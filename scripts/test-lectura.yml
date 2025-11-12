@@ -1,0 +1,17 @@
+# 1. Configuración del "Blanco" (Target)
+config:
+  # Esta es la URL base de tu API que está corriendo en Docker
+  target: "http://localhost:3000/api"
+  
+  # 2. Fases de la Prueba
+  phases:
+    - duration: 30  # Duración total de la prueba: 30 segundos
+      arrivalRate: 50 # Usuarios virtuales: 50 "llegadas" (usuarios) por segundo
+
+# 3. Escenarios (Qué van a hacer esos usuarios)
+scenarios:
+  - name: "Cargar lista de cursos"
+    flow:
+      # El único paso en este flujo es hacer un GET
+      - get:
+          url: "/cursos" # Se pega después del "target": (http://.../api/cursos
